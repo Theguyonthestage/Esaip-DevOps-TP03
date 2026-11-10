@@ -10,3 +10,4 @@ pom.xml            un descripteur Maven minimal
 src/App.java       une classe avec un main
 ```
 Je modifie README.md
+Je modifie README.md deuxieme fois pour 3.8!
