@@ -324,3 +324,35 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 * nothing added to commit but untracked files present (use "git add" to track) 
 * pour le faire nothing to commit, working tree clean  je dois fair git add . pour ajouter tous et puis commit. et comme ça je crois que le working tree sera clean 
+
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git add .
+warning: in the working copy of '.idea/misc.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'JournalNovembre.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pom.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/App.java', LF will be replaced by CRLF the next time Git touches it
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git commit -m "Ajouter tous les fichiers pour avoir un nothing to commit, working tree clean"
+[master 0a090f5] Ajouter tous les fichiers pour avoir un nothing to commit, working tree clean
+ 9 files changed, 414 insertions(+)
+ create mode 100644 .idea/.gitignore
+ create mode 100644 .idea/compiler.xml
+ create mode 100644 .idea/encodings.xml
+ create mode 100644 .idea/jarRepositories.xml
+ create mode 100644 .idea/misc.xml
+ create mode 100644 .idea/vcs.xml
+ create mode 100644 JournalNovembre.md
+ create mode 100644 pom.xml
+ create mode 100644 src/App.java
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+
+```
+
