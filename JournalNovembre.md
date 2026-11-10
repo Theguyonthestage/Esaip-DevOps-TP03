@@ -1,0 +1,326 @@
+# TP 02 — Comprendre les zones Git
+
+* Je veux notter que j'avais déjà fait ce TP mais je recommence afin de continuer vers TP 3 avec un fichier plus propre*
+
+* Coté Prérequis - j'avais déjà git installé, donc je saute sur TP 2*
+
+# 1 — Un dépôt neuf
+## 1.
+* Dans un dossier inventaire, je mis le contenu donné par professeur. je lance mon projet là. J'ai le dossier .idea, le dossier src avec App.java, Journal.md, pom.xml, README.md*
+
+```
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire
+$ git init
+Initialized empty Git repository in C:/Users/Toshiba/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire/.git/
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .idea/
+        Journal.md
+        README.md
+        pom.xml
+        src/
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+*  src/ est notté avec un / pour dire que c'est un dossier pas un fichier. *
+## 2.
+``` 
+/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ ls -a .git
+.  ..  HEAD  config  description  hooks  info  objects  refs
+```
+# 2 — Le trajet d'un fichier, prédit puis vérifié
+## 3. 
+
+* git status va di qu'il y a des untracked files. Rien est indexé *
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .idea/
+        JournalNovembre.md
+        README.md
+        pom.xml
+        src/
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+## 4. - git add README.md. git status.
+
+* je prevois que README.md deviendra staged/unmodified *
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git add README.md
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .idea/
+        JournalNovembre.md
+        pom.xml
+        src/
+
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status -s
+A  README.md
+?? .idea/
+?? JournalNovembre.md
+?? pom.xml
+?? src/
+```
+
+* indexé - A = pour Added. (c'est tracqué ) *
+
+## 5. Modifiez README.md sans refaire git add. git status. Combien de fois README.md apparaît-il, et dans quelles sections ? C'est le passage que la salle trouve le plus déroutant : prenez le temps de l'écrire.
+
+* je prevois qu'il sera staged/modified. Don avec  un git status -s, je verrai deux lettres à côté de README.md *
+
+* README.md va aparaitre seulement une fois je crois *
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   README.md
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .idea/
+        JournalNovembre.md
+        pom.xml
+        src/
+        
+        
+        
+        
+
+```
+
+* Apres git status je vois que README.md apparaît 2 fois dans changes to be committed and changes not staged for commit *
+
+## 6. git commit -m "Ajoute le README". git status. Que reste-t-il ?
+* ça va changer le index de README seulement - il est le seul fichier staged to be committed.
+* Autre fichiers sont unrracked *
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git commit -m "Ajoute le README"
+[master (root-commit) e820bca] Ajoute le README
+ 1 file changed, 11 insertions(+)
+ create mode 100644 README.md
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .idea/
+        JournalNovembre.md
+        pom.xml
+        src/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status -s
+ M README.md
+?? .idea/
+?? JournalNovembre.md
+?? pom.xml
+?? src/
+
+```
+
+* il est indiqué que le README est modifié. donc le readme qui est dans le commit c'est le readme qui est avant que j'ai ecrit dans ce fichier.*
+
+
+## 7. git add README.md puis git commit -m "Complète le README". git status.
+* add readme va ajouter la version de readme qui était modifiée. commit va lui faire le snapshot. status -s va montrer aucun index à côté de README.*
+
+``` 
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git add README.md
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git commit -m "Complète le README"
+[master 52816ff] Complète le README
+ 1 file changed, 1 insertion(+)
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .idea/
+        JournalNovembre.md
+        pom.xml
+        src/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status -s
+?? .idea/
+?? JournalNovembre.md
+?? pom.xml
+?? src/
+```
+
+* README n apparaisse pas du tout dans git status -s. Seulement les fichiers non trackés sont là *
+
+# 3 — La vue courte
+
+## 8. Mettez le dépôt dans cet état : pom.xml indexé, README.md modifié après indexation, src/App.java jamais indexé. Lancez git status -s.
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git add pom.xml
+warning: in the working copy of 'pom.xml', LF will be replaced by CRLF the next time Git touches it
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ echo "Je modifie README.md deuxieme fois pour 3.8!" >> README.md
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status -s
+ M README.md
+A  pom.xml
+?? .idea/
+?? JournalNovembre.md
+?? src/
+```
+
+* README est modifié appres un commit sur lui. Il est committed mais modifié. *
+*  pom.xml est added il est sur l' etape staged mais pas dans le snapshot, pas dans le commit. *
+*  ?? il y a des fichiers qui ne sont pas staged pour être dans un commit. *
+* AM - je ne vois pas un tel index - je le verais si j'avais un fichier added (staged) puis modifié mais sans un commit.*
+
+# 4 — Sortir de l'index
+
+## 10. Indexez un fichier, puis retirez-le de l'index sans perdre vos modifications. Trouvez la commande dans la sortie de git status : Git l'affiche. Notez-la dans journal.md et dites dans quelle zone le fichier se trouve après.
+
+```
+MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git restore --staged pom.xml
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status -s
+ M README.md
+?? .idea/
+?? JournalNovembre.md
+?? pom.xml
+?? src/
+```
+
+
+## 11. Lancez git log --oneline. Notez le nombre de commits et les sept caractères du plus récent.
+
+```
+MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git log --oneline
+52816ff (HEAD -> master) Complète le README
+e820bca Ajoute le README
+```
+
+* pour avoir Terminé quand : git status est propre (« nothing to commit, working tree clean »), les trois fichiers du projet sont versionnés, et vous savez, sans hésiter, quelle commande déplace un fichier vers chacune des trois zones. je pense que je dois faire un commit* 
+
+```
+
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git commit -m "README modifie deuxieme fois"
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .idea/
+        JournalNovembre.md
+        pom.xml
+        src/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .idea/
+        JournalNovembre.md
+        pom.xml
+        src/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git add README.md
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git commit -m "README modifie deuxieme fois"
+[master bd62738] README modifie deuxieme fois
+ 1 file changed, 1 insertion(+)
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .idea/
+        JournalNovembre.md
+        pom.xml
+        src/
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+* nothing added to commit but untracked files present (use "git add" to track) 
+* pour le faire nothing to commit, working tree clean  je dois fair git add . pour ajouter tous et puis commit. et comme ça je crois que le working tree sera clean 
