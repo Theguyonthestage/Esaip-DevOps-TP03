@@ -356,3 +356,166 @@ nothing to commit, working tree clean
 
 ```
 
+# TP 03 — Opérations courantes (local)
+
+## Socle
+
+* avant de metre les deux dans .gitignore *
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+        build/
+        config.local
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+* je les ajoute *
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+```
+
+### 3. Indexez build/sortie.bin de force (git add -f), constatez qu'il passe, puis retirez-le de l'index. Écrivez en une phrase, dans journal.md, ce que .gitignore empêche exactement — et ce qu'il n'empêche pas.
+
+* Avant indexer build/sortie.bin *
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+* apres les indexer (add)
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git add -f build/sortie.bin
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   build/sortie.bin
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+```
+
+* il est passe parce que j'ai utilisé force 
+```
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   build/sortie.bin
+```
+
+* puis retirez-le de l'index
+
+```
+
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git restore --staged build/sortie.bin
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+```
+
+
+* apprez l'avoir retire c'est encore une fois invisible pour git commands mais si je utilize -f , je le force d'etre indexé
+
+### 4. Créez un dossier logs/ vide et faites-le apparaître dans l'historique. Git ne versionne pas les dossiers vides : trouvez la convention (un fichier .gitkeep) et dites pourquoi elle est nécessaire.
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ mkdir logs
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master                                            
+Changes not staged for commit:                              
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+* Après avoir créé le dossier j'apperçois qu'il n'est pas traqué par `git status`. Il est invisible car il est vide. 
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ touch logs/.gitkeep
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+        logs/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+* Maintenant, il peut être aperçu par `git status`. 
+
