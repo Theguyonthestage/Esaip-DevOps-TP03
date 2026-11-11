@@ -623,7 +623,7 @@ e3c3ca7 (HEAD -> master) Ajouter method fibonnacci
 
 
 
-### 8.
+### 8. Affichez l'historique en graphe : git log --oneline --graph --decorate --all. Puis la différence entre les deux derniers commits : git diff HEAD~1 HEAD.
 
 ```
 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
@@ -690,3 +690,57 @@ Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november
 
 ```
 
+### 9. Créez doc/brouillon.md, commitez-le. Supprimez-le ensuite avec rm (ou l'explorateur) et lancez git status. Que faut-il faire de plus pour que la suppression entre dans le prochain commit ?
+
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git add doc/brouillon.md
+warning: in the working copy of 'doc/brouillon.md', LF will be replaced by CRLF the next time Git touches it
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git commit "Ajouter le document"
+error: pathspec 'Ajouter le document' did not match any file(s) known to git
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git commit -m "Ajouter le document"
+[master 89e08b6] Ajouter le document
+ 2 files changed, 172 insertions(+)
+ create mode 100644 doc/brouillon.md
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+        f
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ rm doc/brouillon.md
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+        deleted:    doc/brouillon.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+        f
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+* `deleted:    doc/brouillon.md` Le fichier est toujours indexé. Pour qu' il n'existe pas dans la version Prochaine je dois faire un update au fichiers indexés. 
