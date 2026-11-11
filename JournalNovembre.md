@@ -519,3 +519,174 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 * Maintenant, il peut être aperçu par `git status`. 
 
+### 5. Ajoutez un .gitattributes qui force *.sh en text eol=lf. Créez un script.sh, commitez, puis vérifiez avec git ls-files --eol script.sh. Notez ce qu'affiche la colonne i/ (index) et la colonne w/ (working tree).
+
+*Ajoutez un .gitattributes qui force *.sh en text eol=lf
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ touch .gitattributes
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ echo "*.sh text eol=lf" > .gitattributes
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ cat .gitattributes
+*.sh text eol=lf
+```
+
+
+``` 
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git ls-files --eol script.sh
+i/lf    w/mixed attr/text eol=lf        script.sh
+```
+
+* Working tree a mixed attr - je pense que ça veut dire mixed line endings.
+
+
+### 6. Faites trois commits successifs sur src/App.java. Chacun porte un seul changement, et un message court à l'impératif qui dit ce que fait le commit (« Ajoute la recherche par code »). Avant chaque git commit, relisez git diff --staged : c'est exactement ce qui va partir.
+
+```
+MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git add src/App.java
+warning: in the working copy of 'src/App.java', LF will be replaced by CRLF the next time Git touches it
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git diff --staged
+diff --git a/src/App.java b/src/App.java
+index 378055c..ee480e6 100644
+--- a/src/App.java
++++ b/src/App.java
+@@ -22,6 +22,22 @@ public class App {
+         return product;
+       }
+
++      public static int fibonacci(int n) {
++        int f0 = 0;
++        int f1 = 1;
++        int fn = 0;
++        if (n <= 1) {
++          return n;
++        } else {
++          for(int i = 2; i <= n; ++i) {
++            fn = f0 + f1;
++            f0 = f1;
++            f1 = fn;
++          }
++
++          return fn;
++        }
++
+   }
+
+ }
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git commit -m "Ajouter un method fibonacci"
+[master d57f926] Ajouter un method fibonacci
+ 1 file changed, 16 insertions(+)
+
+```
+
+* Avec git diff --staged Je peux voir exactement ce qu'il y aura dans le commit. 
+
+
+### 7. Le dernier message est mauvais : corrigez-le avec git commit --amend. Avant de lancer la commande, écrivez dans journal.md, avec l'heure, si l'empreinte du dernier commit va changer. Comparez ensuite git log --oneline avant et après : notez les deux empreintes. Que s'est-il passé ? Répondez dans journal.md.
+
+
+* Je pense que le hash va changer. 
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git log --oneline
+d57f926 (HEAD -> master) Ajouter un method fibonacci
+b0fd931 Ajouter method factorial
+```
+* 11.11.2026 19:04
+*  d57f926 C'est le hash du dernier commit. Je vais changer le message du commit, mais je prevois que le hash va changer
+
+
+```
+ ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git commit --amend -m "Ajouter method fibonnacci"
+[master e3c3ca7] Ajouter method fibonnacci
+ Date: Wed Nov 11 18:56:10 2026 +0100
+ 1 file changed, 16 insertions(+)
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git log --oneline -1
+e3c3ca7 (HEAD -> master) Ajouter method fibonnacci
+
+```
+
+* e3c3ca7 est le nouveau hash. 
+
+
+
+### 8.
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git log --oneline --graph --decorate --all
+* e3c3ca7 (HEAD -> master) Ajouter method fibonnacci
+* b0fd931 Ajouter method factorial
+* 748afb9 Ajouter method pour output
+* aebb794 Ajouter shell script
+* a3ffd3e Ajouter logs directory
+* 40b6ef7 Ajouter derniere modification de Journal.md
+* 0a090f5 Ajouter tous les fichiers pour avoir un nothing to commit, working tree clean
+* bd62738 README modifie deuxieme fois
+* 52816ff Complète le README
+* e820bca Ajoute le README
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ get diff HEAD~1 HEAD
+bash: get: command not found
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git diff HEAD~1 HEAD
+diff --git a/src/App.java b/src/App.java
+index 378055c..ee480e6 100644
+--- a/src/App.java
++++ b/src/App.java
+@@ -22,6 +22,22 @@ public class App {
+         return product;
+       }
+
++      public static int fibonacci(int n) {
++        int f0 = 0;
++        int f1 = 1;
++        int fn = 0;
++        if (n <= 1) {
++          return n;
++        } else {
++          for(int i = 2; i <= n; ++i) {
++            fn = f0 + f1;
++            f0 = f1;
++            f1 = fn;
++          }
++
++          return fn;
++        }
++
+   }
+
+ }
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git log --oneline --graph --decorate --all
+* e3c3ca7 (HEAD -> master) Ajouter method fibonnacci
+* b0fd931 Ajouter method factorial
+* 748afb9 Ajouter method pour output
+* aebb794 Ajouter shell script
+* a3ffd3e Ajouter logs directory
+* 40b6ef7 Ajouter derniere modification de Journal.md
+* 0a090f5 Ajouter tous les fichiers pour avoir un nothing to commit, working tree clean
+* bd62738 README modifie deuxieme fois
+* 52816ff Complète le README
+* e820bca Ajoute le README
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november
+
+```
+
