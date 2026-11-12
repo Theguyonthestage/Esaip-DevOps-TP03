@@ -767,3 +767,197 @@ Untracked files:
 
 
 * comme je vois encore `deleted: doc/ brouillon.md` je dois aussi faire un commit.
+
+
+
+### 10. Créez doc/notes.md, commitez-le, puis supprimez-le cette fois avec git rm doc/notes.md. Comparez avec l'étape 9 : qu'est-ce que git rm fait en une seule commande ?
+
+
+```
+ ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ echo "# Notes" > doc/notes.md
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git add doc/notes.md                                                                                                                           
+warning: in the working copy of 'doc/notes.md', LF will be replaced by CRLF the next time Git touches it
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git commit -m "Ajouted notes.md"
+[master d579aa4] Ajouted notes.md
+ 3 files changed, 28 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 doc/notes.md
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git rm doc/notes.md
+rm 'doc/notes.md'
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        deleted:    doc/notes.md
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+```
+
+* `rm` a supprimé seulement les fichiers du working directory. `git rm` supprime le fichier du working directory, et il l'a indexé pour qu'il soit supprimé. Il me faut juste un commit 
+
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git commit -m "Supprimer notes.md"
+[master 72b4bb3] Supprimer notes.md
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 doc/notes.md
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+### 11. Vous découvrez que build/sortie.bin avait été commité avant que le .gitignore n'existe (rejouez le cas : git add -f build/sortie.bin, commitez). Vous voulez qu'il cesse d'être suivi tout en restant sur votre disque. Trouvez l'option de git rm qui fait cela, appliquez-la, commitez, et vérifiez avec git status qu'il est redevenu non suivi — donc ignoré. Notez l'option et ce qu'elle laisse derrière elle.
+
+* la commande est `git rm --cached`
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git rm --cached build/sortie.bin
+rm 'build/sortie.bin'
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        deleted:    build/sortie.bin
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+
+```
+
+```
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ ls build/sortie.bin
+build/sortie.bin
+
+```
+
+
+### 12. Renommez src/App.java en src/Inventaire.java avec git mv, et regardez git status -s : Git parle-t-il d'un renommage, ou d'une suppression plus d'un ajout ?
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git mv src/App.java src/Inventaire.java
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        renamed:    src/App.java -> src/Inventaire.java
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status -s
+ M JournalNovembre.md
+R  src/App.java -> src/Inventaire.java
+```
+
+* Le fichier est indexé avec Git, il le reconnaît. c'est un fichier qu'il a déjà connecté. 
+* il est staged - indexé.
+### 13. Modifiez src/Inventaire.java sans l'indexer et lancez git diff : vous voyez la modification. Indexez-la, relancez git diff — que constatez-vous ? Lancez alors git diff --staged. Écrivez dans journal.md ce que compare chacune des deux commandes.
+
+```
++// Testing git diff
+```
+
+* j'ai ajouté un commentaire à Inventaire.java et il apparait dans git diff
+
+* `git diff staged` montre: 
+
+```
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git diff --staged
+diff --git a/src/App.java b/src/Inventaire.java
+similarity index 100%
+rename from src/App.java
+rename to src/Inventaire.java
+```
+
+* git diff compare le working directory avec staging area.
+
+* git diff --staged compare staging area avec le dernier commit
+
+### 14. Modifiez src/Inventaire.java sans l'indexer, puis annulez la modification. Quelle commande ?
+
+* J'ai ajouté une ligne dans le fichier. 
+* J'ai utilisé la commande `git restore src/Inventaire.java`
+* La ligne nouvelle est disparu du fichier, parce qu git a restauré la version indexé
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        renamed:    src/App.java -> src/Inventaire.java
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+        modified:   src/Inventaire.java
+
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git restore src/Inventaire.java
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        renamed:    src/App.java -> src/Inventaire.java
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+
+```
+
+
+### 16. Remplissez ce tableau dans journal.md ; gardez-le, les TP suivants s'en servent :
+
+
+Je veux annuler…            	Commande            	    Ce que je perds
+une modification non indexée    git restore <file> 	  	    Toutes les modifications non sauvegardées depuis la dernière version indexé
+
+
+une indexation 	  	            git restore --staged <file> Les changements sont toujours dans la working directory, mais ils ne sont plus indexés.
+le message du dernier commit 	git commit --amend          Le message du dernier commit et son hash.   	 
+
+### 17. Modifiez README.md sans l'indexer, puis git stash push -m "essai A". Modifiez ensuite src/Inventaire.java et git stash push -m "essai B". Vérifiez que le répertoire de travail est propre et lancez git stash list.
+
+
