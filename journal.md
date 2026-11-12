@@ -961,3 +961,140 @@ le message du dernier commit 	git commit --amend          Le message du dernier 
 ### 17. Modifiez README.md sans l'indexer, puis git stash push -m "essai A". Modifiez ensuite src/Inventaire.java et git stash push -m "essai B". Vérifiez que le répertoire de travail est propre et lancez git stash list.
 
 
+```
+ MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git stash list
+stash@{0}: On master: essai B
+stash@{1}: On master: essai A
+```
+
+### 18. Avant de lancer git stash pop, écrivez dans journal.md, avec l'heure : l'essai qui va ressortir, et le nom (stash@{…}) que portera celui qui reste. Lancez git stash pop, puis git stash list, et notez l'écart avec votre prédiction s'il y en a un.
+
+* 12.11.2026 - 17:05 - je prevois que git stash pop va restaurer essai B, comme il es le plus recent - `stash@{0}: On master: essai B`
+* Puis essai A va devenir stash@{0}
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git stash pop
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+        modified:   src/Inventaire.java
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (d5d7e615762eba8231682aa770380254dc83d736)
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$  git stash list
+stash@{0}: On master: essai A
+
+```
+
+### 19. Récupérez le second essai avec git stash apply cette fois, puis relancez git stash list. Quelle différence entre apply et pop ? Videz la pile quand vous avez répondu.
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git stash apply
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+        modified:   README.md
+        modified:   src/Inventaire.java
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   JournalNovembre.md
+        modified:   README.md
+        modified:   src/Inventaire.java
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git stash list
+stash@{0}: On master: essai A
+```
+
+* git stash apply a garder essai A dans le stash. il a restauré les changements et il n' a pas supprimé le stash
+* `git stash clear` pur vider le stash
+
+
+### 20. Posez deux alias utiles, par exemple :
+
+```
+~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git config --global alias.st "status -s"
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git st
+ M JournalNovembre.md
+ M README.md
+ M src/Inventaire.java
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git config --global alias.lg "log --oneline --graph --decorate --all"
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git lg
+* 64dd5b3 (HEAD -> master) Sauvegarder Inventory et Journal
+* 7b1f1bb Supprimmer build/sortie.bin
+* 6adf4aa Ajouter build/sortie.bin
+* 72b4bb3 Supprimer notes.md
+* d579aa4 Ajouted notes.md
+* 1b7e266 Remove draft document
+* 89e08b6 Ajouter le document
+* e3c3ca7 Ajouter method fibonnacci
+* b0fd931 Ajouter method factorial
+* 748afb9 Ajouter method pour output
+* aebb794 Ajouter shell script
+* a3ffd3e Ajouter logs directory
+* 40b6ef7 Ajouter derniere modification de Journal.md
+* 0a090f5 Ajouter tous les fichiers pour avoir un nothing to commit, working tree clean
+* bd62738 README modifie deuxieme fois
+* 52816ff Complète le README
+* e820bca Ajoute le README
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git config --global --get-regexp alias
+alias.st status -s
+alias.lg log --oneline --graph --decorate --all
+```
+
+* Trés utile pour coustumizer git à mes routines que je fais chaque jour.
+
+
+### 21. Lancez git lg et collez la sortie dans journal.md.
+
+```
+MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git lg
+* 64dd5b3 (HEAD -> master) Sauvegarder Inventory et Journal
+* 7b1f1bb Supprimmer build/sortie.bin
+* 6adf4aa Ajouter build/sortie.bin
+* 72b4bb3 Supprimer notes.md
+* d579aa4 Ajouted notes.md
+* 1b7e266 Remove draft document
+* 89e08b6 Ajouter le document
+* e3c3ca7 Ajouter method fibonnacci
+* b0fd931 Ajouter method factorial
+* 748afb9 Ajouter method pour output
+* aebb794 Ajouter shell script
+* a3ffd3e Ajouter logs directory
+* 40b6ef7 Ajouter derniere modification de Journal.md
+* 0a090f5 Ajouter tous les fichiers pour avoir un nothing to commit, working tree clean
+* bd62738 README modifie deuxieme fois
+* 52816ff Complète le README
+* e820bca Ajoute le README
+```
