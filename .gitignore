@@ -1,0 +1,4 @@
+# Artefacts de build qui sont jamais versionnées (ça peut être des fichiers maven qui sont compilé et pas besoin de les versionner)
+/build/
+
+*.local

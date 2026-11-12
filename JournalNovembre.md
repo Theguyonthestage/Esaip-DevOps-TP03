@@ -744,3 +744,26 @@ no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
 * `deleted:    doc/brouillon.md` Le fichier est toujours indexé. Pour qu' il n'existe pas dans la version Prochaine je dois faire un update au fichiers indexés. 
+```
+ ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git add -u
+warning: in the working copy of 'JournalNovembre.md', LF will be replaced by CRLF the next time Git touches it
+
+Toshiba@DESKTOP-R60LSV4 MINGW64 ~/Desktop/ESAIP/devOps/november/enonce/tp-02-zones-git/inventaire (master)
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   JournalNovembre.md
+        deleted:    doc/brouillon.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+        f
+
+
+```
+
+
+* comme je vois encore `deleted: doc/ brouillon.md` je dois aussi faire un commit.
