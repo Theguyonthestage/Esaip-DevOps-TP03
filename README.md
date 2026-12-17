@@ -1,3 +1,10 @@
+# ESAIP - DevOps - TP 03 — Opérations locales
+
+Daniel Totov - ESAIP.
+
+Le dépôt `inventaire` avec son `.gitignore`, son `.gitattributes` et `logs/.gitkeep` ; le journal du TP est dans `journal.md`.
+
+
 # inventaire
 
 Petit projet de démonstration : c'est le dépôt sur lequel les TP 02 et 03 travaillent, et celui que
